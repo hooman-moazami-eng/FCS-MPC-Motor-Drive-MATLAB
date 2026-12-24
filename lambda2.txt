@@ -1,0 +1,38 @@
+function [ialphk1,ibetk1,S] = lambda(vs,ialph,ibet,phid,phiq,wr,Tref)
+%#codegen
+Rs=5.277;
+Rr=5.18;
+ts=100e-6;
+Ls=0.48;
+Lr=0.48;
+Lm=0.43;
+sg=1-(Lm^2)/(Ls*Lr);
+tr=Lr/Rr;
+phik1d=zeros(7,1);
+phik1q=zeros(7,1);
+ialphk1=zeros(7,1);
+ibetk1=zeros(7,1);
+T=zeros(7,1);
+phi=zeros(7,1);
+
+kmin=1;
+
+J=zeros(7,1);
+
+minJ=1e10;
+for k=1:7
+phik1d(k)=ts*(real(vs(k))-Rs*ialph)+phid;
+phik1q(k)=ts*(imag(vs(k))-Rs*ibet)+phiq;
+ialphk1(k)=phik1d(k)/(Ls*sg)-((1-ts/tr)*phid+ts*wr*phiq)/(Ls*sg)+(1-ts/(sg*tr))*ialph+wr*ts*ibet;
+ibetk1(k)=phik1q(k)/(Ls*sg)-((1-ts/tr)*phiq-ts*wr*phid)/(Ls*sg)+(1-ts/(sg*tr))*ibet-wr*ts*ialph;
+phi(k)=abs(phik1d(k)+1j*phik1q(k));
+T(k)=3/2*4/2*(ibetk1(k)*phik1d(k)-ialphk1(k)*phik1q(k));
+
+    J(k)=abs(Tref-T(k))+5*abs(0.9-phi(k));
+
+        if J(k)<=minJ
+        minJ=J(k);
+        kmin=k;
+        end
+end
+S=kmin;

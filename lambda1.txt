@@ -1,0 +1,9 @@
+function [phid,phiq] = lambda(v,ialph,ibet,phid0,phiq0)
+%#codegen
+Rs=5.277;
+
+ts=10e-6;
+
+
+phid=ts*(v(1)-Rs*ialph)+phid0;
+phiq=ts*(v(2)-Rs*ibet)+phiq0;

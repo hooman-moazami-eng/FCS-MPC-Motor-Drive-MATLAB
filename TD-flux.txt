@@ -1,0 +1,41 @@
+function [x11,x22,v1] = TD(v,x1,x2)
+%#codegen
+h=10e-6;     %sampling time
+
+%fst function define    fst(g1,g2,r,h0)
+v1=v;
+g1=x1-v;
+g2=x2;
+
+r=1200;         % r can be chosen from [5,10000]
+h0=0.01;          %2*h;          % h0 can be chosen from [2,25]*h
+
+d=r*h0;
+d0=h0*d;
+z=g1+h0*g2;
+a0=sqrt(d^2+8*r*abs(z));
+% 
+% a1=g2*h0+sign(z)*(a0-d)/2;
+%  
+% sy=(sign(z+d)-sign(z-d))/2;
+% 
+% a=(h0*g2+z-a1)*sy+a1;
+% 
+% sa=(sign(a+d)-sign(a-d))/2;
+% fst=-r*(a/d-sign(a))*sa-r*sign(a);
+
+if abs(z)<=d0;
+    a=g2+z/h0;
+else
+    a=g2+sign(z)*(a0-d)/2;
+end
+
+if abs(a)<=d
+    fst=-r*a/d;
+else
+    fst=-r*sign(a);
+end
+
+%end of fst function
+x11 = x1+h*x2;
+x22=x2+h*fst;

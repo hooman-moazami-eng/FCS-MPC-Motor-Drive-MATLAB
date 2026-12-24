@@ -1,0 +1,19 @@
+function u = NLC(ez,z2)
+%#codegen
+
+bet3=1000;
+
+b=600;
+alph2=0.75;       %[0,1]
+delt2=2;
+
+
+
+if abs(ez)>delt2
+    fal=((abs(ez))^alph2)*sign(ez);
+else
+    fal=ez/(delt2^(1-alph2));
+end
+
+u0=bet3*fal;
+u=(u0-z2)/b;

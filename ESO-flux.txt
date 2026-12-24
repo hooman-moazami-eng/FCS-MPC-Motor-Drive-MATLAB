@@ -1,0 +1,19 @@
+function [z11,z22] = ESO(z1,z2,y,u)
+%#codegen
+h=1e-6;  %sampling time
+bet1=1;
+bet2=1/(2*h^0.5);
+b=600;
+alph=0.5;       %[0,1]
+delt=2;
+e=z1-y;
+
+
+if abs(e)>delt
+    fal=((abs(e))^alph)*sign(e);
+else
+    fal=e/(delt^(1-alph));
+end
+
+z11=z1+h*(z2+b*u)-bet1*fal;
+z22=z2-bet2*fal;

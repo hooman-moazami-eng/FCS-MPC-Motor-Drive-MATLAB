@@ -1,0 +1,4 @@
+function vABC  = TD(vAB,vBC)
+%#codegen
+vALPHA_BETA=[sqrt(2/3) sqrt(1/6);0 sqrt(1/2)]*[vAB;vBC];
+vABC=sqrt(2/3)*[1 0;-0.5 sqrt(3)/2;-0.5 -sqrt(3)/2]*vALPHA_BETA;

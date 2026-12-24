@@ -1,0 +1,21 @@
+function [u,fia,fib,ia,ib,w,T] = ESO(ts,u0,fia0,fib0,ia0,ib0,w0,T0,u1,fia1,fib1,ia1,ib1,w1,T1)
+%#codegen
+if ts==0
+  u=u1;
+
+  fia=fia1;
+  fib=fib1;
+  ia=ia1;
+  ib=ib1;
+  w=w1;
+  T=T1;
+else
+  u=u0;
+
+  fia=fia0;
+  fib=fib0;
+  ia=ia0;
+  ib=ib0;
+  w=w0;
+  T=T0;
+end
